@@ -7,5 +7,12 @@ resource "aws_api_gateway_rest_api_put" "api_gateway_rest_api_puts" {
   parameters       = each.value.parameters
   region           = each.value.region
   triggers         = each.value.triggers
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 

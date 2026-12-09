@@ -9,6 +9,8 @@ Optional:
     - parameters
     - region
     - triggers
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -18,6 +20,9 @@ EOT
     parameters       = optional(map(string))
     region           = optional(string)
     triggers         = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 
